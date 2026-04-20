@@ -1135,7 +1135,7 @@ fn on_exit_definition_id(context: &mut CompileContext) {
         context.bytes,
         &SlicePosition::from_exit_event(context.events, context.index),
     );
-    let identifier = normalize_identifier(slice.as_str()).to_lowercase();
+    let identifier = normalize_identifier(slice.as_str());
 
     match context.tail_mut() {
         Node::Definition(node) => {
@@ -1287,7 +1287,7 @@ fn on_exit_label_text(context: &mut CompileContext) {
         context.bytes,
         &SlicePosition::from_exit_event(context.events, context.index),
     );
-    let identifier = normalize_identifier(slice.as_str()).to_lowercase();
+    let identifier = normalize_identifier(slice.as_str());
 
     let reference = context
         .media_reference_stack
@@ -1673,7 +1673,7 @@ fn on_exit_reference_string(context: &mut CompileContext) {
         context.bytes,
         &SlicePosition::from_exit_event(context.events, context.index),
     );
-    let identifier = normalize_identifier(slice.as_str()).to_lowercase();
+    let identifier = normalize_identifier(slice.as_str());
     let reference = context
         .media_reference_stack
         .last_mut()

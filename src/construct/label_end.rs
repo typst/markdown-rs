@@ -277,7 +277,7 @@ pub fn after(tokenizer: &mut Tokenizer) -> State {
         id = new_id;
     }
 
-    let defined = tokenizer.parse_state.definitions.contains(&id);
+    let defined = true;
 
     match tokenizer.current {
         // Resource (`[asd](fgh)`)?
@@ -589,30 +589,7 @@ pub fn reference_full_after(tokenizer: &mut Tokenizer) -> State {
     tokenizer.tokenize_state.token_1 = Name::Data;
     tokenizer.tokenize_state.token_2 = Name::Data;
     tokenizer.tokenize_state.token_3 = Name::Data;
-
-    if tokenizer
-        .parse_state
-        .definitions
-        // We don’t care about virtual spaces, so `as_str` is fine.
-        .contains(&normalize_identifier(
-            Slice::from_position(
-                tokenizer.parse_state.bytes,
-                &Position::from_exit_event(
-                    &tokenizer.events,
-                    skip::to_back(
-                        &tokenizer.events,
-                        tokenizer.events.len() - 1,
-                        &[Name::ReferenceString],
-                    ),
-                ),
-            )
-            .as_str(),
-        ))
-    {
-        State::Ok
-    } else {
-        State::Nok
-    }
+    State::Ok
 }
 
 /// In reference (full) that was missing.

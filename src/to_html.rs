@@ -1068,7 +1068,7 @@ fn on_exit_gfm_footnote_call(context: &mut CompileContext) {
     let indices = context.media_stack.pop().unwrap().label_id.unwrap();
     let id =
         normalize_identifier(Slice::from_indices(context.bytes, indices.0, indices.1).as_str());
-    let safe_id = sanitize(&id.to_lowercase());
+    let safe_id = sanitize(&id);
     let mut call_index = 0;
 
     // See if this has been called before.
@@ -1608,7 +1608,7 @@ fn generate_footnote_section(context: &mut CompileContext) {
 /// Generate a footnote item from a call.
 fn generate_footnote_item(context: &mut CompileContext, index: usize) {
     let id = &context.gfm_footnote_definition_calls[index].0;
-    let safe_id = sanitize(&id.to_lowercase());
+    let safe_id = sanitize(&id);
 
     // Find definition: we’ll always find it.
     let mut definition_index = 0;

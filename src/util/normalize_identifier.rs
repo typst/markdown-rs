@@ -74,5 +74,5 @@ pub fn normalize_identifier(value: &str) -> String {
         result.push_str(&value[start..]);
     }
 
-    result.to_lowercase().to_uppercase()
+    result
 }
